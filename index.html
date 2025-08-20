@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exam Clock — Stacked + Settings</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="exam-clock" aria-label="Exam clock"></canvas>
+
+  <!-- Settings Toggle -->
+  <button id="settings-toggle" aria-label="Instellingen openen" title="Instellingen (S)">⚙️</button>
+
+  <!-- Settings Panel -->
+  <aside id="settings-panel" aria-hidden="true">
+    <header>
+      <h2>Instellingen</h2>
+      <button id="settings-close" aria-label="Instellingen sluiten" title="Sluiten">×</button>
+    </header>
+    <form id="settings-form">
+      <label class="field">
+        <span>Titel</span>
+        <input type="text" id="title-input" placeholder="Titel voor bovenaan" />
+      </label>
+
+      <label class="field">
+        <span>Bullet points (één per lijn)</span>
+        <textarea id="notes-input" rows="6" placeholder="Voorbeeld:&#10;Leg studentenkaart zichtbaar op tafel.&#10;Rugzak aan de voorkant van de zaal."></textarea>
+      </label>
+
+      <div class="grid2">
+        <label class="field">
+          <span>Starttijd highlight</span>
+          <input type="time" id="start-input" step="60" />
+        </label>
+        <label class="field">
+          <span>Eindtijd highlight</span>
+          <input type="time" id="end-input" step="60" />
+        </label>
+      </div>
+
+      <div class="grid2">
+        <label class="field">
+          <span>Highlight-dikte</span>
+          <input type="range" id="thickness-input" min="2" max="40" />
+        </label>
+        <label class="field">
+          <span>Highlight-intensiteit</span>
+          <input type="range" id="alpha-input" min="5" max="60" />
+        </label>
+      </div>
+
+      <fieldset class="colors">
+        <legend>Kleuren</legend>
+        <div class="grid2">
+          <label class="field">
+            <span>Achtergrond (canvas)</span>
+            <input type="color" id="color-bg" />
+          </label>
+          <label class="field">
+            <span>Tekst (titel & digitaal)</span>
+            <input type="color" id="color-fg" />
+          </label>
+          <label class="field">
+            <span>Klokvlak (face)</span>
+            <input type="color" id="color-face" />
+          </label>
+          <label class="field">
+            <span>Accent (highlight)</span>
+            <input type="color" id="color-accent" />
+          </label>
+          <label class="field">
+            <span>Radering (ring)</span>
+            <input type="color" id="color-ring" />
+          </label>
+          <label class="field">
+            <span>Ticks</span>
+            <input type="color" id="color-tick" />
+          </label>
+          <label class="field">
+            <span>Cijfers</span>
+            <input type="color" id="color-numerals" />
+          </label>
+          <label class="field">
+            <span>Wijzers</span>
+            <input type="color" id="color-hands" />
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="actions">
+        <button type="submit" class="primary">Opslaan</button>
+        <button type="button" id="settings-reset">Standaardwaarden</button>
+      </div>
+      <p class="hint">Sneltoetsen: <kbd>S</kbd> open/sluit panel (niet tijdens typen), <kbd>H</kbd> verberg/toon cursor, <kbd>Esc</kbd> sluit panel.</p>
+    </form>
+  </aside>
+
+  <script src="clock_analog.js"></script>
+</body>
+</html>
